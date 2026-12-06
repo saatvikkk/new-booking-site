@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+<section class="section narrow">
+  <h2>My Bookings</h2>
+  <form class="panel form" method="post" action="{{ url_for('my_bookings') }}">
+    <label>Enter the email used for booking
+      <input type="email" name="email" value="{{ email }}" required>
+    </label>
+    <button class="btn" type="submit">Find Bookings</button>
+  </form>
+
+  {% for b in bookings %}
+  <div class="panel booking {{ b.status }}">
+    <div class="big">{{ b.emoji }}</div>
+    <div class="grow">
+      <h3>{{ b.room_name }} <span class="status {{ b.status }}">{{ b.status }}</span></h3>
+      <p class="muted">#{{ b.id }} · {{ b.check_in }} → {{ b.check_out }} · {{ b.guests }} guest(s)</p>
+      <strong>{{ b.total_price|inr }}</strong>
+    </div>
+    {% if b.status == 'confirmed' %}
+    <form method="post" action="{{ url_for('cancel', booking_id=b.id) }}"
+          onsubmit="return confirm('Cancel this booking?');">
+      <input type="hidden" name="email" value="{{ email }}">
+      <button class="btn danger small" type="submit">Cancel</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

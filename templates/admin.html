@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<section class="section">
+  <h2>Admin Dashboard</h2>
+  <div class="stats">
+    <div class="stat"><span>{{ bookings|length }}</span>Total bookings</div>
+    <div class="stat"><span>{{ revenue|inr }}</span>Confirmed revenue</div>
+  </div>
+  <div class="panel table-wrap">
+    <table class="data">
+      <thead><tr><th>ID</th><th>Room</th><th>Guest</th><th>Email</th><th>Dates</th><th>Total</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for b in bookings %}
+        <tr>
+          <td>#{{ b.id }}</td><td>{{ b.room_name }}</td><td>{{ b.guest_name }}</td><td>{{ b.email }}</td>
+          <td>{{ b.check_in }} → {{ b.check_out }}</td><td>{{ b.total_price|inr }}</td>
+          <td><span class="status {{ b.status }}">{{ b.status }}</span></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="muted">No bookings yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

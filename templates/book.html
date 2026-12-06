@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Book {{ room.name }}{% endblock %}
+{% block content %}
+<section class="section narrow">
+  <h2>Book: {{ room.name }}</h2>
+  <div class="panel summary">
+    <div class="big">{{ room.emoji }}</div>
+    <div>
+      <span class="tag">{{ room.room_type }}</span>
+      <p>{{ room.description }}</p>
+      <strong>{{ room.price|inr }}<small> / night</small></strong> · 👥 up to {{ room.capacity }}
+    </div>
+  </div>
+
+  <form class="panel form" method="post" id="bookingForm">
+    <label>Full name<input type="text" name="guest_name" value="{{ form.guest_name }}" required></label>
+    <label>Email<input type="email" name="email" value="{{ form.email }}" required></label>
+    <label>Phone<input type="tel" name="phone" value="{{ form.phone }}" required></label>
+    <div class="row">
+      <label>Check-in<input type="date" id="check_in" name="check_in" value="{{ form.check_in }}" min="{{ today }}" required></label>
+      <label>Check-out<input type="date" id="check_out" name="check_out" value="{{ form.check_out }}" min="{{ today }}" required></label>
+      <label>Guests<input type="number" name="guests" value="{{ form.guests }}" min="1" max="{{ room.capacity }}" required></label>
+    </div>
+    <div class="total">Estimated total: <strong id="total">—</strong></div>
+    <button class="btn" type="submit">Confirm Booking</button>
+  </form>
+</section>
+
+<script>
+  const price = {{ room.price }};
+  const ci = document.getElementById("check_in");
+  const co = document.getElementById("check_out");
+  const out = document.getElementById("total");
+  function update() {
+    if (ci.value && co.value) {
+      const nights = Math.round((new Date(co.value) - new Date(ci.value)) / 86400000);
+      out.textContent = nights > 0
+        ? "₹" + (nights * price).toLocaleString("en-IN") + " (" + nights + " night" + (nights > 1 ? "s" : "") + ")"
+        : "Check-out must be after check-in";
+    } else { out.textContent = "—"; }
+  }
+  ci.addEventListener("change", update);
+  co.addEventListener("change", update);
+  update();
+</script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed{% endblock %}
+{% block content %}
+<section class="section narrow center">
+  <div class="success-icon">✅</div>
+  <h2>Booking Confirmed!</h2>
+  <p class="muted">A confirmation has been recorded for {{ b.email }}.</p>
+  <div class="panel ticket">
+    <div class="big">{{ b.emoji }}</div>
+    <h3>{{ b.room_name }}</h3>
+    <table>
+      <tr><td>Booking ID</td><td>#{{ b.id }}</td></tr>
+      <tr><td>Guest</td><td>{{ b.guest_name }}</td></tr>
+      <tr><td>Check-in</td><td>{{ b.check_in }}</td></tr>
+      <tr><td>Check-out</td><td>{{ b.check_out }}</td></tr>
+      <tr><td>Nights</td><td>{{ nights }}</td></tr>
+      <tr><td>Guests</td><td>{{ b.guests }}</td></tr>
+      <tr class="sum"><td>Total</td><td>{{ b.total_price|inr }}</td></tr>
+    </table>
+  </div>
+  <a class="btn" href="{{ url_for('index') }}">Back to Home</a>
+</section>
+{% endblock %}
